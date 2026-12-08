@@ -62,30 +62,30 @@ class Manager:
 
     @staticmethod
     def get_partition(device: str) -> str:
-        output = subprocess.check_output([
-            "fdisk",
-            "-l",
-            device
-        ]).decode()
+        output = subprocess.check_output(["fdisk", "-l", device]).decode()
         return output.split("\n")[-2].split()[0].strip()
 
     def mount_partition(self, partition: str, name: str = "usb") -> None:
         path = self.get_media_path(name)
         if not self.is_mounted(path):
             os.mkdir(path)
-            subprocess.check_call([
-                "mount",
-                partition,
-                path,
-            ])
+            subprocess.check_call(
+                [
+                    "mount",
+                    partition,
+                    path,
+                ]
+            )
 
     def unmount_partition(self, name: str = "usb") -> None:
         path = self.get_media_path(name)
         if self.is_mounted(path):
-            subprocess.check_call([
-                "umount",
-                path,
-            ])
+            subprocess.check_call(
+                [
+                    "umount",
+                    path,
+                ]
+            )
 
     def mount(self, device: str, name: str | None = None) -> None:
         if not name:
@@ -133,7 +133,7 @@ class Manager:
             print(f"Mounted: {self.is_mounted(device)}")
             print(f"Removable: {self.is_removable(device)}")
             print(f"Size: {self.get_size(device)} bytes")
-            size = self.get_size(device) / 1024 ** 3
+            size = self.get_size(device) / 1024**3
             print(f"Size: {size:.2f}")
             print(f"Model: {self.get_model(device)}")
             print(f"Vendor: {self.get_vendor(device)}")
